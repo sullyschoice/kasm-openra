@@ -30,7 +30,7 @@ mkdir -p /opt/openra $HOME/Desktop
 install_mod() {
     local id=$1 name=$2 asset=$3 tmp
     tmp=$(mktemp -d)
-    curl -fsSL --retry 5 -o "$tmp/$asset" "$URL/$asset"
+    curl -fsSL --retry 5 --connect-timeout 20 --speed-limit 10000 --speed-time 30 --retry-all-errors -o "$tmp/$asset" "$URL/$asset"
     chmod +x "$tmp/$asset"
     # FUSE isn't available in Kasm sessions, so run from the extracted copy
     (cd "$tmp" && "./$asset" --appimage-extract > /dev/null)
